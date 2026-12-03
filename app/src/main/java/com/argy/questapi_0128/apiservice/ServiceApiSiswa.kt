@@ -12,16 +12,16 @@ interface ServiceApiSiswa {
     @GET("bacateman.php")
     suspend fun getSiswa(): List<DataSiswa>
 
-    @GET("baca1teman.php/{id}")
+    @GET("baca1teman.php")
     suspend fun getSatuSiswa(@Query("id") id: Int): DataSiswa
 
     @POST("insertTM.php")
     suspend fun postSiswa(@Body dataSiswa: DataSiswa):retrofit2
     .Response<Void>
 
-    @PUT("editTM.php{id")
+    @PUT("editTM.php")
     suspend fun editSatuSiswa(@Query("id") id: Int,@Body dataSiswa: DataSiswa): retrofit2.Response<Void>
 
-    @DELETE("deleteTM.php/{id")
+    @DELETE("deleteTM.php")
     suspend fun hapusSatuSiswa(@Query("id") id: Int):retrofit2.Response<Void>
 }
