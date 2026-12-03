@@ -13,6 +13,7 @@ import com.argy.questapi_0128.uicontroller.route.DestinasiEdit
 import com.argy.questapi_0128.uicontroller.route.DestinasiEntry
 import com.argy.questapi_0128.uicontroller.route.DestinasiHome
 import com.argy.questapi_0128.uicontroller.view.DetailSiswaScreen
+import com.argy.questapi_0128.uicontroller.view.EditSiswaScreen
 import com.argy.questapi_0128.uicontroller.view.EntrySiswaScreen
 import com.argy.questapi_0128.uicontroller.view.HomeScreen
 
@@ -54,6 +55,17 @@ fun HostNavigasi(
             DetailSiswaScreen(
                 navigateToEditItem = { navController.navigate("${DestinasiEdit.route}/$it") },
                 navigateBack = { navController.navigate(DestinasiHome.route) }
+            )
+        }
+        composable(
+            DestinasiEdit.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiEdit.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            EditSiswaScreen(
+                navigateBack = { navController.navigate(DestinasiHome.route) },
+                onNavigateUp = { navController.navigateUp() }
             )
         }
     }
