@@ -3,11 +3,16 @@ package com.argy.questapi_0128.uicontroller
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.argy.questapi_0128.uicontroller.route.DestinasiDetail
+import com.argy.questapi_0128.uicontroller.route.DestinasiEdit
 import com.argy.questapi_0128.uicontroller.route.DestinasiEntry
 import com.argy.questapi_0128.uicontroller.route.DestinasiHome
+import com.argy.questapi_0128.uicontroller.view.DetailSiswaScreen
 import com.argy.questapi_0128.uicontroller.view.EntrySiswaScreen
 import com.argy.questapi_0128.uicontroller.view.HomeScreen
 
@@ -31,12 +36,24 @@ fun HostNavigasi(
     ) {
         composable(DestinasiHome.route) {
             HomeScreen(
-                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) }
+                navigateToItemEntry = { navController.navigate(DestinasiEntry.route) },
+                navigateToItemUpdate = { navController.navigate("${DestinasiDetail.route}/$it") }
             )
         }
         composable(DestinasiEntry.route) {
             EntrySiswaScreen(
-                navigateBack = { navController.popBackStack() }
+                navigateBack = { navController.navigate(DestinasiHome.route) }
+            )
+        }
+        composable(
+            DestinasiDetail.routeWithArgs,
+            arguments = listOf(navArgument(DestinasiDetail.itemIdArg) {
+                type = NavType.IntType
+            })
+        ) {
+            DetailSiswaScreen(
+                navigateToEditItem = { navController.navigate("${DestinasiEdit.route}/$it") },
+                navigateBack = { navController.navigate(DestinasiHome.route) }
             )
         }
     }
