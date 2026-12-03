@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "com.argy.questapi_0128"
-        minSdk = 36
+        minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"

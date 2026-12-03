@@ -18,7 +18,7 @@ interface ContainerApp {
 class DefaultContainerApp : ContainerApp{
     // Android Emulator alias to the development machine's localhost.
     // Keep the trailing slash required by Retrofit.
-    private val baseurl = "http://10.0.2.2/umyTI/"
+    private val baseurl = "http://192.168.102.216/umyTI/"
 
 //    val logging = HttpLoggingInterceptor().apply {
 //        level = HttpLoggingInterceptor.Level.BODY
