@@ -1,4 +1,16 @@
 package com.argy.questapi_0128.viewmodel
 
-class DetailViewModel {
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.argy.questapi_0128.modeldata.DataSiswa
+import com.argy.questapi_0128.repositori.RepositoryDataSiswa
+import kotlinx.coroutines.launch
+import okio.IOException
+
+sealed interface StatusUIDetail {
+    data class Success(val satusiswa: DataSiswa) : StatusUIDetail
+    object Error : StatusUIDetail
+    object Loading : StatusUIDetail
 }
